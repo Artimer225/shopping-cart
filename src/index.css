@@ -102,6 +102,10 @@ footer {
   background: rgba(255, 255, 255, 0.87);
 }
 
+.logo, .footer-logo {
+  margin: 5px 0;
+}
+
 .footer-logo {
   max-height: 75px;
 }
@@ -137,3 +141,7 @@ footer {
   border-bottom: 2px solid var(--torgue);
   margin-bottom: 0;
 }
+
+/*.btnGroup {*/
+/*  display: block;*/
+/*}*/

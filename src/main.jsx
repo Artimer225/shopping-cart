@@ -4,14 +4,16 @@ import { createBrowserRouter, RouterProvider } from 'react-router'
 import './index.css'
 import App from './App.jsx'
 import Home from './components/Home.jsx'
+import Layout from './components/Layout.jsx'
 import Shop from './components/Shop.jsx'
 import Cart from './components/Cart.jsx'
 
 const router = createBrowserRouter([
     {
         path: '/',
-        element: <Home />,
+        element: <Layout />,
         children: [
+            { index: true, element: <Home />},
             { path: 'shop', element: <Shop />},
             { path: 'cart', element: <Cart />}
         ],
