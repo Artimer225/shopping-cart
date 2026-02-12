@@ -1,5 +1,5 @@
 :root {
-  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  font-family: "Compacta Bold", system-ui, Avenir, Helvetica, Arial, sans-serif;
   --desktop-width: 1280px;
   --highlight: #D32F2F;
   --torgue-official: #3333FF;
@@ -9,6 +9,12 @@
   /*background-color: #242424;*/
 }
 
+@font-face {
+  font-family: 'Compacta Bold';
+  src: local('Compacta Bold'), url(./fonts/Compacta_Bold.otf) format('opentype');
+  font-weight: normal;
+  font-style: normal;
+}
 main {
   display: flex;
   min-height: 100vh;
@@ -136,6 +142,7 @@ footer {
 
 .reminder p {
   font-weight: bold;
+  font-style: italic;
   color: var(--torgue);
   font-size: 20px;
   border-bottom: 2px solid var(--torgue);

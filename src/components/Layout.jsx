@@ -4,7 +4,14 @@ import {useState} from "react";
 
 function Layout() {
     const [goods, setGoods] = useState([])
-
+    const [cards, setCards] = useState([
+        {id: 0, status: false },
+        {id: 1, status: false },
+        {id: 2, status: false },
+        {id: 3, status: false },
+        {id: 4, status: false },
+        {id: 5, status: false },
+    ])
     const goodsAmount = () => {
         if (goods.length > 0) {
             return goods.reduce(
@@ -28,7 +35,7 @@ function Layout() {
                 </div>
             </header>
             <article>
-                <Outlet context={[goods, setGoods]} />
+                <Outlet context={{goodsState: [goods, setGoods], cardsState: [cards, setCards]}} />
             </article>
             <footer>
                 <div className="footerContent">
