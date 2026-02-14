@@ -35,17 +35,36 @@ function Shop() {
         }
     }
 
+    const transformPrice = (price, id) => {
+        const arr = Array.from(String(price), Number)
+        return arr.map((priceDigit, i) => {
+            return <span className='priceTag' key={price+priceDigit+id}>{priceDigit}</span>
+        })
+    }
+
     const cardElements = guns.map(gun =>
-        <div className="card" key={gun.id}>
-            <img src={gun.img} alt={gun.name + ' image'}/>
-            <h1>{gun.name}</h1>
-            <div>
-                <button onClick={(e) => addToCart(e, gun.id)}>
-                    {isInCart(gun.id) ? 'In the cart' : 'Add to cart'}
-                </button>
-                {isInCart(gun.id) && <CardBtn gun={hasGood(gun.id)} setGoods={setGoods} switchCard={switchCard}/>}
+        <div className="cardWrapper" key={gun.id}>
+            <div className="card">
+                <h1 className='gunName'>{gun.name}</h1>
+                <img src={gun.img} alt={gun.name + ' image'}/>
+                <div>
+                    <p className="type">{gun.type}</p>
+                    <p className='description'>{gun.description}</p>
+                    <div className="cardBtns">
+                        <button className='addBtn' onClick={(e) => addToCart(e, gun.id)}>
+                            {isInCart(gun.id) ? 'In the cart' : 'Add to cart'}
+                        </button>
+                        {isInCart(gun.id) &&
+                            <CardBtn gun={hasGood(gun.id)} setGoods={setGoods} switchCard={switchCard}/>}
+                    </div>
+                </div>
             </div>
-        </div>)
+            <div className="priceWrapper">
+                <span className='dollar'>$</span>
+                {transformPrice(gun.price, gun.id)}
+            </div>
+        </div>
+    )
 
     return (
         <div className="cardGrid">
