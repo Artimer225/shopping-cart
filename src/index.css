@@ -4,9 +4,7 @@
   --highlight: #D32F2F;
   --torgue-official: #3333FF;
   --torgue: #FCB100;
-  /*color-scheme: light dark;*/
   color: rgba(255, 255, 255, 0.87);
-  /*background-color: #242424;*/
 }
 
 @font-face {
@@ -238,7 +236,6 @@ footer {
   font-size: 18px;
   font-weight: bold;
   border: 1px solid;
-  /*color: var(--torgue-official);*/
   background: var(--torgue);
   border-radius: 4px;
   transition: color 0.2s;
