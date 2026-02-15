@@ -31,9 +31,9 @@ const handleInputChange = (e, id, setGoods, switchCard) => {
 export default function CardBtn({gun, setGoods, switchCard}) {
     return (
         <>
-            <button onClick={(e) => decrement(gun.amount, gun.id, setGoods, switchCard)}>-</button>
-            <input type="number" min={0} value={gun.amount} onChange={(e) => handleInputChange(e, gun.id, setGoods, switchCard)}/>
-            <button onClick={() => increment(gun.amount, gun.id, setGoods)}>+</button>
+            <button className='amountBtn' onClick={(e) => decrement(gun.amount, gun.id, setGoods, switchCard)}>-</button>
+            <input className='amountInput' type="number" min={0} value={gun.amount} onChange={(e) => handleInputChange(e, gun.id, setGoods, switchCard)}/>
+            <button className='amountBtn' onClick={() => increment(gun.amount, gun.id, setGoods)}>+</button>
         </>
     )
 }

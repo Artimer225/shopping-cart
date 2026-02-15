@@ -138,7 +138,7 @@ footer {
 
 .footerContent {
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   gap: 20px;
 }
 
@@ -224,14 +224,14 @@ footer {
   justify-content: flex-end;
 }
 
-.cardBtns input {
+.amountInput {
   max-width: 40px;
   font-family: "United Sans", sans-serif;
   font-size: 17px;
 
 }
 
-.cardBtns button {
+.amountBtn, .addBtn {
   font-family: "Inter Regular", sans-serif;
   font-size: 18px;
   font-weight: bold;
@@ -242,7 +242,7 @@ footer {
   cursor: pointer;
 }
 
-.cardBtns button:hover {
+.amountBtn:hover {
   background: #e79913;
 }
 
@@ -314,4 +314,67 @@ footer {
   font-size: 17px;
   letter-spacing: 5px;
   padding: 1px;
+}
+
+.good {
+  max-width: 300px;
+}
+
+.good img {
+  max-height: 60px;
+}
+
+.goodName {
+  margin: 0;
+}
+
+.goodWrapper {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.goodPrice {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.cartContainer {
+  display: flex;
+  max-width: 1280px;
+  margin: 0 auto 0;
+  justify-content: center;
+}
+
+.cartBtns {
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-start;
+}
+
+.checkoutContainer {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  margin-left: 40px;
+}
+
+.yourCart {
+  display: flex;
+  flex-direction: column;
+}
+
+.gunsAmount {
+  display: flex;
+  justify-content: space-between;
+}
+
+.checkout {
+  display: flex;
+  flex-direction: column;
+}
+
+.priceContainer {
+  display: flex;
+  justify-content: flex-end;
 }

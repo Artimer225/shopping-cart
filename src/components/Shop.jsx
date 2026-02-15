@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { useOutletContext } from 'react-router';
 import guns from './goods.js'
 import CardBtn from "./CardBtn.jsx";
