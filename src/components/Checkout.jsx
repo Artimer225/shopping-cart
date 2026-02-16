@@ -1,3 +1,6 @@
+import NoticeModal from './NoticeModal.jsx'
+import {useState} from "react";
+
 function Checkout({guns}) {
     const numberOfguns = () => {
         if (guns.length > 0) {
@@ -28,14 +31,13 @@ function Checkout({guns}) {
 
     const discountedPrice = Math.ceil(totalPrice() - ((totalPrice() / 100) * 10))
 
-    return (
-        <div className='checkoutContainer'>
+    if (guns.length > 0) {
+        return <div className='checkoutContainer'>
             <div className="checkout">
-                <button className='addBtn'>BUY IT NOW OR GET OUT</button>
-                <span>TIME AND PLACE CAN BE NEGOTIATED VIA MAIL</span>
+                <NoticeModal />
             </div>
             <div className="yourCart">
-                <span>CURRENT GUNS</span>
+                <span>CURRENT GUNS AND TOTAL PRICE</span>
                 <div className="gunsAmount">
                     <span>BOOM-STICKS ({numberOfguns()})</span>
                     <div className="priceContainer">
@@ -46,7 +48,7 @@ function Checkout({guns}) {
             </div>
             <div className="discount">
                 <div className="discountedPrice">
-                    <span>SEND YOUR DOLLARS DIRECTLY TO TORGUE AND GET A EXPLOSIVE DISCOUNT! F*CK THE HYPERION!</span>
+                    <span>SEND YOUR DOLLARS DIRECTLY TO TORGUE AND GET A EXPLOSIVE DISCOUNTED PRICE! **** THE HYPERION!</span>
                     <div className="priceContainer">
                         <span className='dollar'>$</span>
                         {transformTotalPrice(discountedPrice)}
@@ -54,7 +56,11 @@ function Checkout({guns}) {
                 </div>
             </div>
         </div>
-    )
+    } else {
+        return <div>
+            <h2>RETURN HERE WHEN YOU HAVE ENOUGH COURAGE TO BUY OUR GUNS, COWARD!</h2>
+        </div>
+    }
 }
 
 export default Checkout;

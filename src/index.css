@@ -169,12 +169,7 @@ footer {
   margin-bottom: 0;
 }
 
-/*.btnGroup {*/
-/*  display: block;*/
-/*}*/
-
 .outerGrid {
-  /*width: 1920px;*/
 }
 
 .cardGrid {
@@ -190,9 +185,6 @@ footer {
 .cardWrapper {
   position: relative;
   width: fit-content;
-  /*background: transparent;*/
-  /*border: none;*/
-  /*overflow: visible; !* Now this will actually work *!*/
 }
 
 
@@ -321,7 +313,8 @@ footer {
 }
 
 .good img {
-  max-height: 60px;
+  height: 60px;
+  width: 240px;
 }
 
 .goodName {
@@ -355,8 +348,8 @@ footer {
 .checkoutContainer {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
   margin-left: 40px;
+  font-size: 24px;
 }
 
 .yourCart {
@@ -374,7 +367,99 @@ footer {
   flex-direction: column;
 }
 
+.discount {
+  margin-top: 30px;
+}
+
+.checkoutBtn {
+  font-family: "Grand Italic", sans-serif;
+  font-size: 24px;
+  padding: 12px;
+  font-weight: bold;
+  border: 1px solid;
+  background: var(--torgue);
+  border-radius: 4px;
+  cursor: pointer;
+}
+
 .priceContainer {
   display: flex;
   justify-content: flex-end;
 }
+
+.checkoutDetails {
+  font-size: 15px;
+  font-weight: 200;
+}
+
+
+.modal {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  align-items: center;
+  box-shadow: rgba(100, 100, 111, 0.3) 0px 7px 29px 0px;
+  background-color: rgba(255, 255, 255, 0.95);
+  border: 2px solid rgb(240, 240, 240);
+  border-radius: 12px;
+  width: 450px;
+  top: 70px;
+  bottom: 70px;
+  font-size: 30px;
+}
+
+.modalHeading {
+  margin-top: -20px;
+  color: var(--torgue-official)
+}
+
+.modalText {
+  color: var(--highlight)
+}
+
+.modalBtns {
+  display: flex;
+  gap: 20px;
+}
+
+.modalBtns button {
+  font-family: 'Grand Italic', sans-serif;
+  font-size: 24px;
+  background: var(--torgue);
+  font-weight: bold;
+  border: 1px solid;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color .5s,
+              color .5s;
+}
+
+.declineBtn:hover {
+  background: var(--torgue-official);
+}
+
+.acceptBtn:hover {
+  background: var(--highlight);
+}
+
+.explosionEffect {
+  height: 0;
+  opacity: 0;
+  transition: all 2s ease-in-out;
+}
+
+.explosionEffect.clicked {
+  position: relative; left: -50%;
+  width: fit-content;
+  z-index: 999;
+  opacity: 1;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+  transform: scale(2);
+}
+
+/*.passiveExplosion {*/
+/*  display: none;*/
+/*}*/
+
