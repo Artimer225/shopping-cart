@@ -35,6 +35,7 @@
   font-style: normal;
 }
 
+
 main {
   display: flex;
   min-height: 100vh;
@@ -313,6 +314,7 @@ footer {
 }
 
 .good img {
+  object-fit: contain;
   height: 60px;
   width: 240px;
 }
@@ -408,6 +410,19 @@ footer {
   font-size: 30px;
 }
 
+.dialogOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.5); /* Violet-ish backdrop */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 100;
+}
+
 .modalHeading {
   margin-top: -20px;
   color: var(--torgue-official)
@@ -449,17 +464,180 @@ footer {
 }
 
 .explosionEffect.clicked {
-  position: relative; left: -50%;
-  width: fit-content;
-  z-index: 999;
-  opacity: 1;
-  max-width: 100%;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(2);
+  max-width: 45%;
+  max-height: 45vh;
+  width: auto;
   height: auto;
+  z-index: 9999;
+  opacity: 1;
+  pointer-events: none;
   object-fit: contain;
-  transform: scale(2);
 }
 
-/*.passiveExplosion {*/
-/*  display: none;*/
-/*}*/
+.errorPage {
+  display: flex;
+  width: 100%;
+  height: 100vh;
+  justify-content: center;
+  flex-direction: column;
+  align-items: center;
+}
 
+.errorLink {
+  font-size: 28px;
+  color: var(--torgue);
+  text-decoration: none;
+}
+
+
+@media (max-width: 768px) {
+  .logo {
+    max-height: 70px;
+  }
+
+  .content {
+    max-width: 700px;
+  }
+  .content img {
+    max-width: 400px;
+  }
+
+  .cardGrid {
+    grid-template-columns: repeat(auto-fit, minmax(min(100% / 2, max(300px, 100% / 3)), 1fr));
+    grid-gap: 20px;
+  }
+
+  .card {
+    min-width: auto;
+  }
+
+  .card img {
+    max-width: 260px;
+  }
+
+  .description {
+    font-size: 16px;
+    max-width: 250px;
+  }
+
+  .gunName {
+    font-size: 28px;
+    margin: 0 0 10px;
+  }
+
+  .gunsAmount span {
+    font-size: 18px;
+  }
+}
+
+@media (min-width: 370px) and (max-width: 700px) {
+  .logo {
+    max-height: 50px;
+  }
+
+  h1 {
+    font-size: 24px;
+  }
+
+  nav {
+    gap: 5px;
+  }
+
+  .content {
+    max-width: 500px;
+    flex-direction: column;
+    width: auto;
+    border: var(--torgue) solid 2px;
+  }
+
+  .content img {
+    max-width: 300px;
+  }
+
+  nav a {
+    font-size: 20px;
+  }
+
+  .footerContent {
+    align-items: flex-start;
+  }
+
+  .about p {
+    margin: 0;
+  }
+
+  .footer-logo {
+    display: none;
+  }
+
+  .reminder p {
+    font-size: 16px;
+    margin: 0;
+  }
+
+  .reminder h2 {
+    font-size: 15px;
+  }
+
+
+  .cardGrid {
+    grid-template-columns: repeat(auto-fit, minmax(min(100% / 2, max(200px, 100% / 2)), 1fr));
+  }
+
+  .gunName {
+    margin: 0;
+  }
+
+  .card img {
+    max-height: 70px;
+  }
+
+  .cartBtns {
+    align-items: normal;
+  }
+
+  .cardBtns button {
+    font-size: 14px;
+  }
+
+  .amountInput {
+    font-size: 14px;
+  }
+
+  .good img {
+    max-height: 70px;
+    /*max-width: 1px;*/
+  }
+
+  .goodWrapper {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .cartContainer {
+    flex-direction: column;
+  }
+
+  .cartGrid {
+    margin: 0 10px;
+  }
+
+  .checkoutContainer {
+    margin: 10px;
+  }
+
+  .modal {
+    /*top: 700px;*/
+    /*top: calc();*/
+    bottom: 0;
+    width: auto;
+    font-size: 20px;
+  }
+
+  .modalHeading span {
+    font-size: 24px;
+  }
+}

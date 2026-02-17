@@ -1,5 +1,6 @@
 export default function ModalContent({ onClose, onAccept }) {
     return (
+        <div className="dialogOverlay">
         <dialog className="modal">
             <div className="modalHeading">
                 <span>DELIVERY PROTOCOL</span>
@@ -11,5 +12,7 @@ export default function ModalContent({ onClose, onAccept }) {
                 <button className='acceptBtn' onClick={onAccept}>I ACCEPT THE RISK OF EXPLODING MYSELF</button>
             </div>
         </dialog>
+        </div>
+
     );
 }

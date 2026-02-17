@@ -7,11 +7,13 @@ import Home from './components/Home.jsx'
 import Layout from './components/Layout.jsx'
 import Shop from './components/Shop.jsx'
 import Cart from './components/Cart.jsx'
+import ErrorPage from "./components/ErrorPage.jsx";
 
 const router = createBrowserRouter([
     {
         path: '/',
         element: <Layout />,
+        errorElement: <ErrorPage/>,
         children: [
             { index: true, element: <Home />},
             { path: 'shop', element: <Shop />},
